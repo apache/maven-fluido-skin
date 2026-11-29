@@ -48,10 +48,10 @@ def fluidoJs = new File(basedir, "target/site/js").listFiles().find {
 assert fluidoJs != null && fluidoJs.text.contains('menu-hidden') && !fluidoJs.text.contains('localStorage')
 
 // Bootstrap 5 stylesheet and script bundle, no jQuery
-assert html.contains('<link rel="stylesheet" href="./css/bootstrap-5.3.8.min.css" />')
-assert new File(basedir, "target/site/css/bootstrap-5.3.8.min.css").exists()
+assert html.contains('<link rel="stylesheet" href="./css/bootstrap-5.3.9.min.css" />')
+assert new File(basedir, "target/site/css/bootstrap-5.3.9.min.css").exists()
 assert !html.contains('jquery')
-assert new File(basedir, "target/site/js/bootstrap-5.3.8.bundle.min.js").exists()
+assert new File(basedir, "target/site/js/bootstrap-5.3.9.bundle.min.js").exists()
 // default columns: Bootstrap 5 grid, the menu first in the source so that it is open above the content on phones
 assert html.contains('<main id="bodyColumn" class="col-lg-9 col-xl-10">')
 assert html.contains('<header id="leftColumn" class="col-lg-3 col-xl-2">')

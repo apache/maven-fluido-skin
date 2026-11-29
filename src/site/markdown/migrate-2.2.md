@@ -24,7 +24,7 @@ under the License.
 # Migrating to Fluido 2.2.0
 
 Fluido 2.2.0 keeps the site descriptor and the URLs and anchors of every page, but it replaces the framework the
-skin is built on: Bootstrap 2.3.2 and jQuery 1.11.2 become Bootstrap 5.3.8, and Google Code Prettify becomes
+skin is built on: Bootstrap 2.3.2 and jQuery 1.11.2 become Bootstrap 5.3.9, and Google Code Prettify becomes
 highlight.js 11.12.0. A site that only uses the site descriptor and Markdown or other Doxia sources needs no change.
 A site with its own `site.css`, or with HTML in its pages that uses Bootstrap 2 classes, needs the updates below.
 
@@ -131,7 +131,7 @@ files.
 | 2.1.0 | 2.2.0 |
 |---|---|
 | jQuery 1.11.2, in the bundle | none: the skin no longer uses jQuery; a page that needs it must ship its own copy |
-| Bootstrap 2.3.2, in the bundle | `js/bootstrap-5.3.8.bundle.min.js`, `css/bootstrap-5.3.8.min.css` |
+| Bootstrap 2.3.2, in the bundle | `js/bootstrap-5.3.9.bundle.min.js`, `css/bootstrap-5.3.9.min.css` |
 | Google Code Prettify, in the bundle | `js/highlight-11.12.0.min.js`; its colours are in `css/apache-maven-fluido-2.2.0.min.css` |
 | AnchorJS 4.3.1, in the bundle | `js/anchor-4.3.1.min.js` |
 | `img/glyphicons-halflings*.png`, `fonts/glyphicons-halflings-regular.*` | none |

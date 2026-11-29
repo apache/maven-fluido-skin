@@ -49,5 +49,5 @@ assert !html.contains('menu-toggle')
 // Bootstrap's navbar: a toggler below 992 px, the menus as Bootstrap dropdowns, and Bootstrap's script bundle
 assert html.contains('data-bs-target="#topbarMenus"')
 assert html =~ /<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">[^<]+<\/a>/
-assert html.contains('<script src="./js/bootstrap-5.3.8.bundle.min.js" defer></script>')
-assert new File(basedir, "target/site/js/bootstrap-5.3.8.bundle.min.js").exists()
+assert html.contains('<script src="./js/bootstrap-5.3.9.bundle.min.js" defer></script>')
+assert new File(basedir, "target/site/js/bootstrap-5.3.9.bundle.min.js").exists()
