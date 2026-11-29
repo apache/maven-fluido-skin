@@ -96,7 +96,7 @@ under the License.
   </distributionManagement>
 
   <properties>
-    <anchorjs.version>4.3.1</anchorjs.version>
+    <anchorjs.version>5.0.0</anchorjs.version>
     <highlightjs.version>11.12.0</highlightjs.version>
     <bootstrap.version>5.3.8</bootstrap.version>
     <project.build.outputTimestamp>2025-03-08T23:27:09Z</project.build.outputTimestamp>

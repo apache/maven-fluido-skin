@@ -76,7 +76,8 @@ A site that names no version gets the newest release, and so 2.2.0, at its next 
 | `navBarStyle` | `navbar-inverse` becomes Bootstrap 5's dark top bar (`data-bs-theme="dark"`); other Bootstrap 2 navbar classes are passed through and may no longer mean anything. |
 | `leftColumnClass`, `bodyColumnClass` | `spanN` becomes `col-lg-N`. Defaults are `col-lg-3 col-xl-2` and `col-lg-9 col-xl-10`. |
 | `copyrightClass` | `pull-right` and `pull-left` become `float-end` and `float-start`. |
-| `topBarContainerStyle`, `topBarEnabled`, `topBarIcon`, `sideBarEnabled`, `breadcrumbDivider`, `profile`, `gitHub`, `anchorJs`, `sourceLineNumbersEnabled`, `skipGenerationDate` | Unchanged. |
+| `topBarContainerStyle`, `topBarEnabled`, `topBarIcon`, `sideBarEnabled`, `breadcrumbDivider`, `profile`, `gitHub`, `sourceLineNumbersEnabled`, `skipGenerationDate` | Unchanged. |
+| `anchorJs` | Unchanged, but AnchorJS moves from 4.3.1 to 5.0.0, which drops the `touch` value of its `visibility` option. A site that sets it gets the `hover` behaviour; use `always` to keep the links visible on touch devices. |
 
 ## Bootstrap 2 classes in your own HTML and site.css
 
@@ -133,7 +134,7 @@ files.
 | jQuery 1.11.2, in the bundle | none: the skin no longer uses jQuery; a page that needs it must ship its own copy |
 | Bootstrap 2.3.2, in the bundle | `js/bootstrap-5.3.8.bundle.min.js`, `css/bootstrap-5.3.8.min.css` |
 | Google Code Prettify, in the bundle | `js/highlight-11.12.0.min.js`; its colours are in `css/apache-maven-fluido-2.2.0.min.css` |
-| AnchorJS 4.3.1, in the bundle | `js/anchor-4.3.1.min.js` |
+| AnchorJS 4.3.1, in the bundle | `js/anchor-5.0.0.min.js` |
 | `img/glyphicons-halflings*.png`, `fonts/glyphicons-halflings-regular.*` | none |
 | `images/profiles/pre-release.png`, `retired.png`, `sandbox.png` | the same names with `.svg` |
 | `images/accessories-text-editor.png`, `images/window-new.png` | `images/edit.svg` for the edit link; no external-link image |
