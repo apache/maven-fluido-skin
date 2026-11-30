@@ -35,13 +35,14 @@
     <image src="images/apache-maven-project-2.png" width="473px" height="93px" style="border: 0" />
   </bannerLeft>
 
-  <bannerRight name="Apache" href="http://www.apache.org">
+  <bannerRight href="http://www.apache.org">
     <image src="images/apache-maven-project-2.png" width="473px" height="93px" style="border: 1" />
   </bannerRight>
 
   <body>
     <breadcrumbs>
       <item name="Apache Maven Fluido Skin"  href="https://maven.apache.org/skins/maven-fluido-skin/index.html" />
+      <item name="Maven Fluido Skin ITs"  href="https://maven.apache.org/skins/maven-fluido-skin/ITs.html" />
     </breadcrumbs>
   </body>
 </site>

@@ -17,119 +17,24 @@
  * under the License.
  */
 
-/* What Bootstrap 5 does not provide: the side menu's look and tables that stack on phones.
-   Everything else on the page is Bootstrap's own classes and utilities. */
-
-/* the side menu: the one list that repeats dozens of times per page, so its items carry no classes */
-.menu-list li > a,
-.menu-list li > span {
-  display: block;
-  padding: .25rem 1rem;
-  border-left: 3px solid transparent;
-  text-decoration: none;
-}
-.menu-list li > a[href]:hover {
-  text-decoration: underline;
-}
-.menu-list li > a.active {
-  font-weight: 600;
-  color: var(--bs-emphasis-color);
-  border-left-color: var(--bs-primary);
-}
-/* an item whose sub-items are not shown */
-.menu-list li > a.collapsed:after {
-  content: " \203A";
+.clear {
+  clear: both;
+  visibility: hidden;
 }
 
-/* below 992 px the menu sits above the content, open; the menu button hides it until the next page */
-@media (max-width: 991.98px) {
-  #sidebarMenu.menu-hidden {
-    display: none;
-  }
+.clear hr {
+  display: none;
 }
 
-/* parameter tables: fluido.js moved the type and since version under the name */
-.table-wrap .param-merged {
-  display: none !important;
-}
-.table-wrap .param-meta {
-  margin-top: .15rem;
-  font-size: .875em;
-  font-weight: normal;
-  color: var(--bs-secondary-color);
+section > p,
+section > dt,
+section > dl,
+section > table.table,
+section > pre {
+  margin-right: 7px;
+  margin-left: 7px;
 }
 
-#bodyColumn img {
-  max-width: 100%;
-}
-
-/* long identifiers, paths and URLs wrap instead of pushing the page sideways; unlike Bootstrap's text-break this
-   never splits a word in a narrow table column, and code blocks keep their lines */
-#bodyColumn {
-  overflow-wrap: break-word;
-}
-
-@media (max-width: 767px) {
-  /* each table row becomes a card with one cell per line; fluido.js labels the cells with their column heading
-     and hides the heading row, which stays visible as a legend without JavaScript */
-  .table-wrap > table,
-  .table-wrap > table > thead,
-  .table-wrap > table > tbody,
-  .table-wrap > table > * > tr,
-  .table-wrap > table > * > tr > th,
-  .table-wrap > table > * > tr > td {
-    display: block;
-    width: auto;
-  }
-  .table-wrap > table > * > tr {
-    padding: .75rem 0;
-    border-top: 1px solid var(--bs-border-color);
-  }
-  .table-wrap > table > * > tr > th,
-  .table-wrap > table > * > tr > td {
-    padding: 2px 8px;
-    border-top: 0;
-    border-bottom: 0;
-  }
-  .table-wrap > table > * > tr.table-head {
-    display: none;
-  }
-  .table-wrap td[data-label]:before {
-    content: attr(data-label);
-    display: block;
-    font-size: 12px;
-    font-weight: bold;
-    color: var(--bs-secondary-color);
-  }
-  /* the short cells of a card share one line, read as "name  Type boolean  Since 2.2": the first without its
-     label, the others with the label inline; the last cell (the description, as a rule) takes the full width */
-  .table-wrap > table > * > tr > td[data-label]:not(:last-child) {
-    display: inline-block;
-    margin-right: 1rem;
-    vertical-align: baseline;
-  }
-  .table-wrap > table > * > tr > td[data-label]:first-child {
-    font-weight: 600;
-  }
-  .table-wrap > table > * > tr > td[data-label]:first-child:before {
-    display: none;
-  }
-  .table-wrap > table > * > tr > td[data-label]:not(:first-child):not(:last-child):before {
-    display: inline;
-    margin-right: .35em;
-  }
-  /* the last cell below the name line needs no label: in a parameter table it is plainly the description */
-  .table-wrap > table > * > tr > td[data-label]:last-child:not(:first-child):before {
-    display: none;
-  }
-  .table-wrap > table > * > tr > td[data-label]:last-child:not(:first-child) {
-    margin-top: .25rem;
-  }
-  .table-wrap > table > * > tr > td[data-label].table-cell-empty {
-    display: none;
-  }
-  /* cards are separated by their top border: no per-cell stripes */
-  .table-wrap > table > * > tr > * {
-    box-shadow: none;
-  }
+#poweredBy {
+  text-align: center;
 }

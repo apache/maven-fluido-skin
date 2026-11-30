@@ -27,9 +27,7 @@ under the License.
 
 # Welcome to ${project.name}!
 
-The Apache Maven Fluido Skin is an Apache Maven site skin built on top of [Bootstrap ${project.properties.get('bootstrap.version')}](https://getbootstrap.com/docs/5.3/). Pages read and navigate without JavaScript: the side menu, also on phones, and wide tables work without it. Scripts add code highlighting, the button that hides the side menu on phones, the top bar's dropdown menus and, when enabled, the dark theme.
-
-Upgrading from 2.1.0 or earlier? Read [Migrating to Fluido 2.2.0](./migrate-2.2.html): Bootstrap 2 classes in your own pages and `site.css`, removed options and files, and how to stay on 2.1.0.
+The Apache Maven Fluido Skin is an Apache Maven site skin built on top of [Twitter&apos;s Bootstrap ${project.properties.get('bootstrap.version')}](https://bootstrapdocs.com/v${project.properties.get('bootstrap.version')}/docs).
 
 A [sample page](./sample.html) is provided to see the skin in action, and two complete sites to show skin configurations: one for [sidebar layout (default)](./sidebar/) and the other for [topbar layout](./topbar/).
 
@@ -82,16 +80,6 @@ That allows users having 4 skins in only 1!
 
 Default skin setting is the option **1**.
 
-To leave out the sidebar on a few pages only, such as a front page with its own layout, list them in `custom.fluidoSkin.sideBarSkipped`, separated by commas. A page is named by its path from the site root, such as `index.html` or `guide/overview.html`:
-
-```xml
-<custom>
-  <fluidoSkin>
-    <sideBarSkipped>index.html</sideBarSkipped>
-  </fluidoSkin>
-</custom>
-```
-
 ${esc.h}${esc.h}${esc.h} <a id="Topbar_Icon"></a>Topbar Icon
 
 When users decide to enable the topbar, they can plug a small icon/logo there (typically 108*20 px) just configuring the `custom.fluidoSkin.topBarIcon` element in `site.xml`:
@@ -135,7 +123,7 @@ You can configure the style attribute value of the div container for your topbar
 
 ${esc.h}${esc.h}${esc.h} <a id="Navbar_Style"></a>Navbar Style
 
-You can configure style of your top bar nav. Use navbar-inverse to have the dark one: the bar then uses Bootstrap's dark colour mode.
+You can configure style of your top bar nav (since bootstrap 2\.1\.0 is not anymore black by default). Use navbar-inverse to have the black one.
 
 ```xml
 <site xmlns="http://maven.apache.org/SITE/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -153,7 +141,7 @@ You can configure style of your top bar nav. Use navbar-inverse to have the dark
 
 ${esc.h}${esc.h}${esc.h} <a id="Configuring_column_class"></a>Configuring column class
 
-When using sidebar, the navigation column uses by default the classes `col-lg-3 col-xl-2` and the body column `col-lg-9 col-xl-10`, Bootstrap's grid columns. The Bootstrap 2 classes `span1` to `span12` are still accepted and become `col-lg-1` to `col-lg-12`. To prevent weird/ugly result, the sum must be 12\. You can change that using:
+When using sidebar, the navigation column uses by default `span2` class and body column uses `span10`. To prevent weird/ugly result, the sum must be 12\. You can change that using:
 
 ```xml
 <site xmlns="http://maven.apache.org/SITE/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -161,8 +149,8 @@ When using sidebar, the navigation column uses by default the classes `col-lg-3 
   [...]
   <custom>
     <fluidoSkin>
-      <leftColumnClass>col-lg-3</leftColumnClass>
-      <bodyColumnClass>col-lg-9</bodyColumnClass>
+      <leftColumnClass>span3</leftColumnClass>
+      <bodyColumnClass>span9</bodyColumnClass>
     </fluidoSkin>
   </custom>
   [...]
@@ -194,18 +182,84 @@ Users can optionally enable **Matomo**. How to configure it for Apache Analytics
 
 ${esc.h}${esc.h}${esc.h} <a id="Google_Analytics"></a>Google Analytics
 
-Removed in **2\.2\.0**: the script came from a third-party host on every page view, and the Universal Analytics
-service it used no longer collects data. The `googleAnalytics` configuration is ignored. Use [Matomo](#Matomo_.28e.g._Apache_Analytics.29),
-or add your own script in the `head` element of the site descriptor's `body` ([head/footer placeholders](#head.2Ffooter_placeholders)).
+Users can optionally enable **Google Analytics** for the generated site:
+
+```xml
+<site xmlns="http://maven.apache.org/SITE/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/SITE/2.0.0 https://maven.apache.org/xsd/site-2.0.0.xsd">
+  [...]
+  <custom>
+    <fluidoSkin>
+      <googleAnalytics>
+        <accountId>UA-12345...</accountId>
+      </googleAnalytics>
+    </fluidoSkin>
+  </custom>
+  [...]
+</site>
+```
+
+By default, `forceSSL` and `anonymizeIp` are enabled. You can disable both, but this might be illegal in several countries or regions (e.g., in the EU due to GDPR):
+
+```xml
+<site xmlns="http://maven.apache.org/SITE/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/SITE/2.0.0 https://maven.apache.org/xsd/site-2.0.0.xsd">
+  [...]
+  <custom>
+    <fluidoSkin>
+      <googleAnalytics>
+        <accountId>UA-12345...</accountId>
+        <anonymizeIp>true/false</anonymizeIp>
+        <forceSSL>true/false</forceSSL>
+      </googleAnalytics>
+    </fluidoSkin>
+  </custom>
+  [...]
+</site>
+```
 
 ${esc.h}${esc.h}${esc.h} <a id="Google_Search"></a>Google Search
 
-Removed in **2\.2\.0**: the search box sent the reader's query to a third-party host. The `googleSearch`
-configuration is ignored.
+Users can optionally enable the **Google Search** for the generated site, requirements are:
+
+- the `project.url` property in `pom.xml`, unless the `custom.fluidoSkin.googleSearch.sitesearch` property is set in the `site.xml`:
+
+    ```xml
+    <site xmlns="http://maven.apache.org/SITE/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://maven.apache.org/SITE/2.0.0 https://maven.apache.org/xsd/site-2.0.0.xsd">
+      [...]
+      <url>https://maven.apache.org/skins/${project.artifactId}</url>
+      [...]
+    </site>
+    ```
+
+- the `custom.fluidoSkin.googleSearch` element in `site.xml`:
+
+    ```xml
+    <site xmlns="http://maven.apache.org/SITE/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://maven.apache.org/SITE/2.0.0 https://maven.apache.org/xsd/site-2.0.0.xsd">
+      [...]
+      <custom>
+        <fluidoSkin>
+          <googleSearch>
+            <sitesearch/>
+          </googleSearch>
+        </fluidoSkin>
+      </custom>
+      [...]
+    </site>
+    ```
+
+By default, the search form:
+
+- is _not_ enabled; adding `custom.fluidoSkin.googleSearch` is enough to enable the searchbox.
+- is rendered in the sidebar, if the topbar only is available it will be rendered there.
+
+External links are either rendered in the sidebar or the topbar. When both sidebar and topbar are enabled, they are rendered as dropdown in the topbar only.
 
 ${esc.h}${esc.h}${esc.h} <a id="Source_code_line_numbers"></a>Source code line numbers
 
-Source code sections are highlighted by [highlight.js](https://highlightjs.org/) (since **2\.2\.0**; earlier versions used Google Code Prettify), with grammars for XML, Java, Bash/shell, JSON, properties, Groovy and JavaScript; a block that names no language is detected among them. Users can optionally enable line numbers rendering (disabled by default):
+Source code sections are enhanced by [Google Code Prettify](https://github.com/google/code-prettify), users can optionally enable line numbers rendering (disabled by default):
 
 ```xml
 <site xmlns="http://maven.apache.org/SITE/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -292,11 +346,63 @@ As shown in [MojoHaus Maven plugins list](https://www.mojohaus.org/plugins.html)
 
 ${esc.h}${esc.h}${esc.h} <a id="Twitter_follow_button"></a>Twitter follow button
 
-Removed in **2\.2\.0**: the button loaded a script from a third-party host on every page view, while the [ASF privacy policy](https://privacy.apache.org/policies/privacy-policy-public.html) integrates social media plug-ins with a two-click method. The `twitter` configuration is ignored.
+Since version **1\.1**, fluido-skin supports the Twitter [follow button](https://dev.twitter.com/web/follow-button) to simplify its integration. Users must define:
+
+- `custom.fluidoSkin.twitter.user`: **required**, it is the Twitter id to suggest to follow;
+- `custom.fluidoSkin.twitter.showUser`: **optional**, flag to mark the user has to be shown (`false` by default);
+- `custom.fluidoSkin.twitter.showFollowers`: **optional**, flag to mark the followers ribbon has to be shown (`false` by default).
+
+    ```xml
+    <site xmlns="http://maven.apache.org/SITE/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://maven.apache.org/SITE/2.0.0 https://maven.apache.org/xsd/site-2.0.0.xsd">
+      [...]
+      <custom>
+        <fluidoSkin>
+          <twitter>
+            <user>simonetripodi</user>
+            <showUser>true</showUser>
+            <showFollowers>true</showFollowers>
+          </twitter>
+        </fluidoSkin>
+      </custom>
+      [...]
+    </site>
+    ```
+
+    By default, it is rendered in the sidebar, if the topbar only is available it will be rendered there.
 
 ${esc.h}${esc.h}${esc.h} <a id="Facebook_like_button"></a>Facebook like button
 
-Removed in **2\.2\.0**, for the same reason. The `facebookLike` configuration is ignored.
+Since version **1\.2**, fluido-skin supports the Facebook [like](https://developers.facebook.com/docs/plugins/like-button) integration. Users can define similar option to Facebook SDK:
+
+- `custom.fluidoSkin.facebookLike.recommend`: **optional**, if set to `true` **Recommend** button will be rendered instead of **Like**
+- `custom.fluidoSkin.facebookLike.shareButton`: **optional**, if set to `true` **Share Button** will be included.
+- `custom.fluidoSkin.facebookLike.layout`: **optional** facebook layout, Can be one of:
+    - `standard`
+    - `button_count`: default if sidebar is not enabled
+    - `button`
+    - `box_count`: default if sidebar is enabled
+
+        ```xml
+        <site xmlns="http://maven.apache.org/SITE/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SITE/2.0.0 https://maven.apache.org/xsd/site-2.0.0.xsd">
+          [...]
+          <custom>
+            <fluidoSkin>
+              <facebookLike>
+                <recommend>true/false</recommend>
+                <shareButton>true/false</shareButton>
+                <layout>box_count</layout>
+              </facebookLike>
+            </fluidoSkin>
+          </custom>
+          [...]
+        </site>
+        ```
+
+    By default, it is rendered in the sidebar, if the topbar only is available it will be rendered there.
+
+    **Note** in order the Facebook like button appears, `${project.url}` property **must** be set in the `pom.xml`!
 
 ${esc.h}${esc.h}${esc.h} <a id="Flattr_button"></a>Flattr button
 
@@ -427,44 +533,7 @@ Since version **1\.3\.1**, you can configure the breadcrumb divider (default is 
 </site>
 ```
 
-${esc.h}${esc.h}${esc.h} <a id="Dark_Theme"></a>Dark Theme
-
-Pages are light by default, with no theme switch and no theme script.
-
-With `darkThemeEnabled` (since **2\.2\.0**), the dark theme activates based on the browser preferences (Auto), and a
-theme switch at the top of the menu lets the reader choose Light, Dark or Auto; the choice is kept for the next pages.
-Both map onto Bootstrap's colour modes and need JavaScript: without it pages stay light and the switch does not show.
-
-```xml
-<site xmlns="http://maven.apache.org/SITE/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/SITE/2.0.0 https://maven.apache.org/xsd/site-2.0.0.xsd">
-  [...]
-  <custom>
-    <fluidoSkin>
-      <darkThemeEnabled>true</darkThemeEnabled>
-    </fluidoSkin>
-  </custom>
-  [...]
-</site>
-```
-
-To keep the dark theme following the browser but remove the switch, also set `themeSwitch` to `false`:
-
-```xml
-<site xmlns="http://maven.apache.org/SITE/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/SITE/2.0.0 https://maven.apache.org/xsd/site-2.0.0.xsd">
-  [...]
-  <custom>
-    <fluidoSkin>
-      <darkThemeEnabled>true</darkThemeEnabled>
-      <themeSwitch>false</themeSwitch>
-    </fluidoSkin>
-  </custom>
-  [...]
-</site>
-```
-
 # Acknowledgment
 
-${project.name} contains/redistributes [Bootstrap](https://getbootstrap.com/), released under the [MIT License](https://github.com/twbs/bootstrap/blob/main/LICENSE).
+${project.name} contains/redistributes [Glyphicons Halflings](https://glyphicons.com) as part of Bootstrap by Twitter, released under [Creative Commons Attribution 3\.0 Unported (CC BY 3\.0)](https://creativecommons.org/licenses/by/3.0/deed.en).
 
