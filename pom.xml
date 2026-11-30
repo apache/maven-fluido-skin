@@ -32,7 +32,7 @@ under the License.
 
   <name>Apache Maven Fluido Skin</name>
   <description>The Apache Maven Fluido Skin is an Apache Maven site skin
-    built on top of Bootstrap.</description>
+    built on top of Twitter's bootstrap.</description>
   <inceptionYear>2011</inceptionYear>
 
   <contributors>
@@ -97,8 +97,8 @@ under the License.
 
   <properties>
     <anchorjs.version>4.3.1</anchorjs.version>
-    <highlightjs.version>11.12.0</highlightjs.version>
-    <bootstrap.version>5.3.8</bootstrap.version>
+    <bootstrap.version>2.3.2</bootstrap.version>
+    <jquery.version>1.11.2</jquery.version>
     <project.build.outputTimestamp>2025-03-08T23:27:09Z</project.build.outputTimestamp>
     <!-- the following properties are used in ITs (which do not inherit anything from a common parent) -->
     <sitePluginVersion>${version.maven-site-plugin}</sitePluginVersion>
@@ -116,7 +116,7 @@ under the License.
         </includes>
       </resource>
 
-      <!-- css and js are added below, META-INF is filtered separately -->
+      <!-- exclude css and js since will include the minified version, META-INF is filtered separately -->
       <resource>
         <directory>${project.basedir}/src/main/resources</directory>
         <excludes>
@@ -135,26 +135,19 @@ under the License.
         <!-- add skin-info -->
       </resource>
 
-      <!-- include the print.css, the theme script (loaded on its own in the page head) and the already minified Bootstrap
-        (stylesheet and script bundle), highlight.js and AnchorJS bundles -->
+      <!-- include the print.css -->
       <resource>
         <directory>${project.basedir}/src/main/resources</directory>
         <includes>
           <include>css/print.css</include>
-          <include>js/fluido-theme.js</include>
-          <include>css/bootstrap-${bootstrap.version}.min.css</include>
-          <include>js/bootstrap-${bootstrap.version}.bundle.min.js</include>
-          <include>js/highlight-${highlightjs.version}.min.js</include>
-          <include>js/anchor-${anchorjs.version}.min.js</include>
         </includes>
       </resource>
 
-      <!-- the files bundled by maven-antrun-plugin -->
+      <!-- include minified only -->
       <resource>
         <directory>${project.build.directory}/${project.build.finalName}</directory>
         <includes>
           <include>css/apache-maven-fluido-${project.version}.min.css</include>
-          <include>css/gh-fork-ribbon.min.css</include>
           <include>js/apache-maven-fluido-${project.version}.min.js</include>
         </includes>
       </resource>
@@ -167,10 +160,9 @@ under the License.
           <artifactId>apache-rat-plugin</artifactId>
           <configuration>
             <inputExcludes combine.children="append">
-              <exclude>src/main/resources/css/bootstrap-*.min.css</exclude>
-              <exclude>src/main/resources/js/bootstrap-*.bundle.min.js</exclude>
-              <exclude>src/main/resources/js/highlight-*.min.js</exclude>
-              <exclude>src/main/resources/css/highlight-*.min.css</exclude>
+              <exclude>src/main/resources/fonts/glyphicons-halflings-regular.svg</exclude>
+              <exclude>src/main/resources/js/prettify.js</exclude>
+              <exclude>src/main/resources/js/jquery-*.js</exclude>
               <exclude>src/main/resources/js/anchor-*.js</exclude>
               <exclude>src/main/resources/css/gh-fork-ribbon.css</exclude>
             </inputExcludes>
@@ -190,28 +182,47 @@ under the License.
           <useDefaultDelimiters>false</useDefaultDelimiters>
         </configuration>
       </plugin>
-      <!-- the skin's own stylesheets and script are small and served as written; the .min names stay, since sites with
-        their own site.vm reference them -->
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-antrun-plugin</artifactId>
+        <groupId>com.samaxes.maven</groupId>
+        <artifactId>minify-maven-plugin</artifactId>
+        <version>1.7.6</version>
+        <!-- https://github.com/samaxes/minify-maven-plugin/pull/176 -->
+        <dependencies>
+          <dependency>
+            <groupId>org.codehaus.plexus</groupId>
+            <artifactId>plexus-utils</artifactId>
+            <version>3.6.2</version>
+          </dependency>
+        </dependencies>
         <executions>
           <execution>
-            <id>bundle-resources</id>
+            <id>default-minify</id>
             <goals>
-              <goal>run</goal>
+              <goal>minify</goal>
             </goals>
             <phase>generate-resources</phase>
             <configuration>
-              <target>
-                <property name="out" value="${project.build.directory}/${project.build.finalName}" />
-                <!-- the highlight.js theme first, so that the skin's own styles can adjust its colours -->
-                <concat destfile="${out}/css/apache-maven-fluido-${project.version}.min.css" encoding="UTF-8" fixlastline="true">
-                  <filelist dir="${basedir}/src/main/resources/css" files="highlight-github-${highlightjs.version}.min.css,maven-base.css,maven-theme.css" />
-                </concat>
-                <copy file="${basedir}/src/main/resources/js/fluido.js" tofile="${out}/js/apache-maven-fluido-${project.version}.min.js" />
-                <copy file="${basedir}/src/main/resources/css/gh-fork-ribbon.css" tofile="${out}/css/gh-fork-ribbon.min.css" />
-              </target>
+              <webappSourceDir>${basedir}/src/main/resources</webappSourceDir>
+              <cssSourceDir>css</cssSourceDir>
+              <cssSourceFiles>
+                <cssSourceFile>bootstrap-${bootstrap.version}.css</cssSourceFile>
+                <cssSourceFile>bootstrap-${bootstrap.version}-responsive.css</cssSourceFile>
+                <cssSourceFile>maven-base.css</cssSourceFile>
+                <cssSourceFile>maven-theme.css</cssSourceFile>
+                <cssSourceFile>prettify.css</cssSourceFile>
+                <cssSourceFile>gh-fork-ribbon.css</cssSourceFile>
+              </cssSourceFiles>
+              <cssFinalFile>apache-maven-fluido-${project.version}.css</cssFinalFile>
+              <jsSourceDir>js</jsSourceDir>
+              <jsSourceFiles>
+                <jsSourceFile>jquery-${jquery.version}.js</jsSourceFile>
+                <jsSourceFile>bootstrap-${bootstrap.version}.js</jsSourceFile>
+                <jsSourceFile>prettify.js</jsSourceFile>
+                <jsSourceFile>fluido.js</jsSourceFile>
+                <jsSourceFile>anchor-${anchorjs.version}.js</jsSourceFile>
+              </jsSourceFiles>
+              <jsFinalFile>apache-maven-fluido-${project.version}.js</jsFinalFile>
+              <jsEngine>CLOSURE</jsEngine>
             </configuration>
           </execution>
         </executions>
@@ -227,33 +238,6 @@ under the License.
       </properties>
       <build>
         <plugins>
-          <plugin>
-            <!-- an IT run in place leaves its output under src/it; the next cloned run would copy it, and Doxia
-                 Sitetools would skip re-rendering the pages, which then look newer than their sources -->
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-clean-plugin</artifactId>
-            <executions>
-              <execution>
-                <id>clean-in-place-its</id>
-                <goals>
-                  <goal>clean</goal>
-                </goals>
-                <phase>pre-integration-test</phase>
-                <configuration>
-                  <excludeDefaultDirectories>true</excludeDefaultDirectories>
-                  <filesets>
-                    <fileset>
-                      <directory>src/it</directory>
-                      <includes>
-                        <include>*/target/**</include>
-                        <include>*/build.log*</include>
-                      </includes>
-                    </fileset>
-                  </filesets>
-                </configuration>
-              </execution>
-            </executions>
-          </plugin>
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-invoker-plugin</artifactId>
@@ -297,8 +281,6 @@ under the License.
                 </goals>
                 <configuration>
                   <cloneProjectsTo>none</cloneProjectsTo>
-                  <!-- own reports, or this run deletes the results of the integration-test execution before its verify -->
-                  <reportsDirectory>${project.build.directory}/invoker-reports-without-cloning</reportsDirectory>
                   <pomIncludes>
                     <pomInclude>modification-date/pom.xml</pomInclude>
                   </pomIncludes>

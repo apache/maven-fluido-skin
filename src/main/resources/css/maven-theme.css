@@ -17,157 +17,106 @@
  * under the License.
  */
 
-/* Details on top of Bootstrap 5, in Bootstrap's custom properties so they follow the colour mode. */
-
-/* links: Bootstrap's #0d6efd reaches 4.5:1 only on pure white and falls below it on the light tinted boxes pages
-   use (code blocks #f8f9fa, cards #fafafa, callouts #fdf3ef). #0a58ca keeps 5.9:1 or more on all of them, hover
-   #084298 more. In the dark colour mode Bootstrap's #6ea8fe keeps 4.7:1 or more up to #343a40; hover #9ec5fe.
-   Links stay underlined in running text (WCAG 1.4.1). */
-:root,
-[data-bs-theme=light] {
-  --bs-link-color: #0a58ca;
-  --bs-link-color-rgb: 10, 88, 202;
-  --bs-link-hover-color: #084298;
-  --bs-link-hover-color-rgb: 8, 66, 152;
-}
-[data-bs-theme=dark] {
-  --bs-link-color: #6ea8fe;
-  --bs-link-color-rgb: 110, 168, 254;
-  --bs-link-hover-color: #9ec5fe;
-  --bs-link-hover-color-rgb: 158, 197, 254;
+a.newWindow {
+  background: url('../images/window-new.png') right center no-repeat;
+  padding-right: 18px;
 }
 
-/* code blocks in a box, as in Fluido 2 */
-pre {
-  padding: 9.5px;
-  background-color: var(--bs-tertiary-bg);
-  border: 1px solid var(--bs-border-color-translucent);
-  border-radius: var(--bs-border-radius);
+li.none {
+  list-style: none;
 }
 
-/* links in lists are only 16px high; 24px between list items keeps neighbouring links far enough apart to tap
-   (WCAG 2.5.8) */
-#bodyColumn li {
-  padding: 2px 0;
+.search-query {
+  width:95%;
 }
 
-/* banner and logo images and Mermaid diagrams (sitetools initialises Mermaid with its light theme) are drawn for a
-   white page: in the dark colour mode they keep a white card */
-/* the theme switch shows the icon of the current mode */
-.theme-switch,
-.edit-link {
-  line-height: 1;
-}
-.theme-switch svg {
-  display: none;
-}
-.theme-switch[data-fluido-theme-mode=light] .theme-icon-light,
-.theme-switch[data-fluido-theme-mode=dark] .theme-icon-dark,
-.theme-switch[data-fluido-theme-mode=auto] .theme-icon-auto {
-  display: inline;
+.sidebar-nav .search-query {
+  width: calc(100% - 30px);
 }
 
-/* a logo with a dark-theme sibling swaps to it in the dark colour mode */
-.banner-dark,
-[data-bs-theme=dark] .banner-light {
-  display: none;
-}
-[data-bs-theme=dark] .banner-dark {
-  display: inline;
+body.topBarEnabled {
+  /* calculated height of the topbar */
+  padding-top: 43px;
 }
 
-[data-bs-theme=dark] pre.mermaid,
-[data-bs-theme=dark] #banner img:not(.banner-dark) {
-  color: #1b1f23;
-  background-color: #fff;
-  border-radius: var(--bs-border-radius);
+div.container-top,
+div.container-fluid-top {
+  /* Bootstrap already adds 10 px to <h1> */
+  padding-top: 10px;
 }
 
-/* highlight.js inside the code blocks site.vm marks: keep the block's own background and padding, and let the
-   focusable <pre> scroll rather than the <code> inside it */
-pre.prettyprint code.hljs {
-  overflow-x: visible;
-  background: transparent;
-  padding: 0;
+.builtBy {
+  display: block;
 }
-/* GitHub theme colours that fall below 4.5:1 on the code background, darkened to pass (WCAG 1.4.3) */
-.hljs-doctag, .hljs-keyword, .hljs-meta .hljs-keyword, .hljs-template-tag, .hljs-template-variable, .hljs-type,
-.hljs-variable.language_ {
-  color: #c93643;
+img.builtBy {
+  margin: 10px auto;
 }
-.hljs-built_in, .hljs-symbol {
-  color: #bb5003;
+
+#search-form {
+  margin-left: 9px;
+  margin-right: 9px;
 }
-.hljs-code, .hljs-comment, .hljs-formula {
-  color: #5f6872;
+
+/* Tweaks to the bootstrap theme
+--------------------------------- */
+
+/* avoid greyed list items */
+li {
+  color:#404040;
 }
-.hljs-name, .hljs-quote, .hljs-selector-pseudo, .hljs-selector-tag, .hljs-addition {
-  color: #208138;
+
+/* avoid transparent background of table */
+table.zebra-striped {
+  background-color:#FFF;
 }
-/* the dark colour mode: GitHub's dark colours, lightened where they miss 4.5:1 on the dark code background */
-[data-bs-theme=dark] .hljs {
-  color: #c9d1d9;
+
+/* avoid transparent footer */
+.footer {
+  background-color:#EEE;
 }
-[data-bs-theme=dark] .hljs-doctag, [data-bs-theme=dark] .hljs-keyword, [data-bs-theme=dark] .hljs-meta .hljs-keyword,
-[data-bs-theme=dark] .hljs-template-tag, [data-bs-theme=dark] .hljs-template-variable, [data-bs-theme=dark] .hljs-type,
-[data-bs-theme=dark] .hljs-variable.language_ {
-  color: #ff7b72;
+
+/* align with adjustments of http://twitter.github.com/bootstrap/examples/fluid.html */
+.sidebar-nav {
+  padding-left: 0px;
+  padding-right: 0px;
+  overflow-wrap: anywhere;
 }
-[data-bs-theme=dark] .hljs-title, [data-bs-theme=dark] .hljs-title.class_,
-[data-bs-theme=dark] .hljs-title.class_.inherited__, [data-bs-theme=dark] .hljs-title.function_ {
-  color: #d2a8ff;
+
+.sidebar-nav .icon-chevron-right, .sidebar-nav .icon-chevron-down {
+  margin-top: 2px;
+  margin-right: -6px;
+  float: right;
+  opacity: 0.25;
 }
-[data-bs-theme=dark] .hljs-attr, [data-bs-theme=dark] .hljs-attribute, [data-bs-theme=dark] .hljs-literal,
-[data-bs-theme=dark] .hljs-meta, [data-bs-theme=dark] .hljs-number, [data-bs-theme=dark] .hljs-operator,
-[data-bs-theme=dark] .hljs-selector-attr, [data-bs-theme=dark] .hljs-selector-class,
-[data-bs-theme=dark] .hljs-selector-id, [data-bs-theme=dark] .hljs-variable, [data-bs-theme=dark] .hljs-section {
-  color: #79c0ff;
+
+/* MSKINS-79: pull-right compresses list items */
+li.pull-right {
+  margin-left: 3px;
+  margin-right: 3px;
 }
-[data-bs-theme=dark] .hljs-meta .hljs-string, [data-bs-theme=dark] .hljs-regexp, [data-bs-theme=dark] .hljs-string {
-  color: #a5d6ff;
+
+.well {
+  margin-bottom: 10px;
 }
-[data-bs-theme=dark] .hljs-built_in, [data-bs-theme=dark] .hljs-symbol {
-  color: #ffa657;
+
+a.dropdown-toggle {
+  cursor: pointer;
 }
-[data-bs-theme=dark] .hljs-code, [data-bs-theme=dark] .hljs-comment, [data-bs-theme=dark] .hljs-formula {
-  color: #a0a8b1;
+
+h1 > code,
+h2 > code,
+h3 > code,
+h4 > code,
+h5 > code {
+  font-size: unset;
 }
-[data-bs-theme=dark] .hljs-name, [data-bs-theme=dark] .hljs-quote, [data-bs-theme=dark] .hljs-selector-pseudo,
-[data-bs-theme=dark] .hljs-selector-tag {
-  color: #7ee787;
+
+.table th,
+.table td {
+  text-align: revert;
 }
-[data-bs-theme=dark] .hljs-subst {
-  color: #c9d1d9;
-}
-[data-bs-theme=dark] .hljs-bullet {
-  color: #f2cc60;
-}
-[data-bs-theme=dark] .hljs-addition {
-  color: #aff5b4;
-  background-color: #033a16;
-}
-[data-bs-theme=dark] .hljs-deletion {
-  color: #ffdcd7;
-  background-color: #67060c;
-}
-/* line numbers (sourceLineNumbersEnabled); the plugin injects .hljs-ln td { padding: 0 } at runtime, so the cell
-   rules below need the higher specificity */
-.hljs-ln {
-  border-collapse: collapse;
-}
-.hljs-ln td {
-  padding: 0;
-  border: 0;
-  vertical-align: top;
-}
-pre .hljs-ln td.hljs-ln-numbers {
-  padding-right: .5em;
-  border-right: 1px solid var(--bs-border-color);
-  color: var(--bs-secondary-color);
-  text-align: right;
-  -webkit-user-select: none;
-  user-select: none;
-}
-pre .hljs-ln td.hljs-ln-code {
-  padding-left: .75em;
+
+/* linked code must be styled in same color as plain links */
+a > code {
+  color: #0088cc;
 }

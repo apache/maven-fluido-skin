@@ -19,36 +19,9 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-<skin xmlns="http://maven.apache.org/SKIN/2.1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/SKIN/2.1.0 https://maven.apache.org/xsd/skin-2.1.0.xsd">
+<skin xmlns="http://maven.apache.org/SKIN/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/SKIN/2.0.0 http://maven.apache.org/xsd/skin-2.0.0.xsd">
   <prerequisites>
-    <doxia-sitetools>2.1.0</doxia-sitetools>
+    <doxia-sitetools>2.0.0</doxia-sitetools>
   </prerequisites>
-  <!-- each condition must render "true" for the resource to be copied -->
-  <resource-conditions>
-    <resource-condition>
-      <resource-name>js/anchor-@anchorjs.version@.min.js</resource-name>
-      <vtl-condition><![CDATA[#if( $site.getCustomChild( 'fluidoSkin.anchorJs' ) )true#end]]></vtl-condition>
-    </resource-condition>
-    <resource-condition>
-      <resource-name>css/gh-fork-ribbon.min.css</resource-name>
-      <vtl-condition><![CDATA[#if( $site.getCustomChild( 'fluidoSkin.gitHub.projectId' ) )true#end]]></vtl-condition>
-    </resource-condition>
-    <resource-condition>
-      <resource-name>js/fluido-theme.js</resource-name>
-      <vtl-condition><![CDATA[#if( $site.getCustomValue( 'fluidoSkin.darkThemeEnabled', 'false' ).equalsIgnoreCase( 'true' ) )true#end]]></vtl-condition>
-    </resource-condition>
-    <resource-condition>
-      <resource-name>images/profiles/pre-release.svg</resource-name>
-      <vtl-condition><![CDATA[#if( $site.getCustomValue( 'fluidoSkin.profile', '' ).equalsIgnoreCase( 'pre-release' ) )true#end]]></vtl-condition>
-    </resource-condition>
-    <resource-condition>
-      <resource-name>images/profiles/retired.svg</resource-name>
-      <vtl-condition><![CDATA[#if( $site.getCustomValue( 'fluidoSkin.profile', '' ).equalsIgnoreCase( 'retired' ) )true#end]]></vtl-condition>
-    </resource-condition>
-    <resource-condition>
-      <resource-name>images/profiles/sandbox.svg</resource-name>
-      <vtl-condition><![CDATA[#if( $site.getCustomValue( 'fluidoSkin.profile', '' ).equalsIgnoreCase( 'sandbox' ) )true#end]]></vtl-condition>
-    </resource-condition>
-  </resource-conditions>
 </skin>
