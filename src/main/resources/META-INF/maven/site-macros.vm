@@ -402,10 +402,10 @@ $indent     </ul>##
       })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
       ga('create', '$accountId', 'auto');
       ga('send', 'pageview');
-#**##if( $convert.toBoolean( $site.getCustomValue( 'fluidoSkin.googleAnalytics.anonymizeIp', 'true' ) ) )
+#**##if( $site.getCustomValue( 'fluidoSkin.googleAnalytics.anonymizeIp', 'true' ).equalsIgnoreCase( 'true' ) )
       ga('set', 'anonymizeIp', true);
 #**##end
-#**##if( $convert.toBoolean( $site.getCustomValue( 'fluidoSkin.googleAnalytics.forceSSL', 'true' ) ) )
+#**##if( $site.getCustomValue( 'fluidoSkin.googleAnalytics.forceSSL', 'true' ).equalsIgnoreCase( 'true' ) )
       ga('set', 'forceSSL', true);
 #**##end
     </script>
@@ -518,11 +518,11 @@ $indent     </ul>##
 #*  *##set( $layout = $site.getCustomValue( 'fluidoSkin.facebookLike.layout', $layout ) )
 ##
 #*  *##set( $action = "like" )
-#*  *##if( $convert.toBoolean( $site.getCustomValue( 'fluidoSkin.facebookLike.recommend', 'false' ) ) )
+#*  *##if( $site.getCustomValue( 'fluidoSkin.facebookLike.recommend', 'false' ).equalsIgnoreCase( 'true' ) )
 #*    *##set( $action = "recommend" )
 #*  *##end
 ##
-#*  *##set( $shareButton = $convert.toBoolean( $site.getCustomValue( 'fluidoSkin.facebookLike.shareButton', 'false' ) ) )
+#*  *##set( $shareButton = $site.getCustomValue( 'fluidoSkin.facebookLike.shareButton', 'false' ).equalsIgnoreCase( 'true' ) )
 ##
     <div class="fb-like#if( !$sideBarEnabled ) pull-right#end" style="border:none; margin-top: 10px" data-href="$project.url" data-layout="$layout" data-show-faces="false" data-action="$action" data-share="$shareButton"></div>
 #**##end
@@ -531,8 +531,8 @@ $indent     </ul>##
 #macro( followTwitter $sideBarEnabled )
 #**##if( $site.getCustomChild( 'fluidoSkin.twitter.user' ) )
 #*  *##set( $user = $site.getCustomValue( 'fluidoSkin.twitter.user' ) )
-#*  *##set( $showUser = $convert.toBoolean( $site.getCustomValue( 'fluidoSkin.twitter.showUser', 'false' ) ) )
-#*  *##set( $showFollowers = $convert.toBoolean( $site.getCustomValue( 'fluidoSkin.twitter.showFollowers', 'false' ) ) )
+#*  *##set( $showUser = $site.getCustomValue( 'fluidoSkin.twitter.showUser', 'false' ).equalsIgnoreCase( 'true' ) )
+#*  *##set( $showFollowers = $site.getCustomValue( 'fluidoSkin.twitter.showFollowers', 'false' ).equalsIgnoreCase( 'true' ) )
 ##
 #*  *##if( $sideBarEnabled )
 #*    *##set( $dataSize = "medium" )
