@@ -100,6 +100,8 @@ under the License.
     <bootstrap.version>2.3.2</bootstrap.version>
     <jquery.version>1.11.2</jquery.version>
     <project.build.outputTimestamp>2025-03-08T23:27:09Z</project.build.outputTimestamp>
+    <!-- each IT forks its own Maven; override with -Dinvoker.parallelThreads=N -->
+    <invoker.parallelThreads>0.75C</invoker.parallelThreads>
     <!-- the following properties are used in ITs (which do not inherit anything from a common parent) -->
     <sitePluginVersion>${version.maven-site-plugin}</sitePluginVersion>
     <projectInfoReportsPluginVersion>${version.maven-project-info-reports-plugin}</projectInfoReportsPluginVersion>
@@ -271,6 +273,7 @@ under the License.
             <configuration>
               <projectsDirectory>src/it</projectsDirectory>
               <ignoreFailures>${maven.it.failure.ignore}</ignoreFailures>
+              <mavenOpts>-XX:TieredStopAtLevel=1 -XX:+UseSerialGC</mavenOpts>
               <properties combine.children="merge">
                 <https.protocols>${https.protocols}</https.protocols>
               </properties>
