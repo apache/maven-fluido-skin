@@ -496,7 +496,7 @@ $indent     </ul>##
 #**##if( $profile.equalsIgnoreCase( "retired" )
           || $profile.equalsIgnoreCase( "pre-release" )
           || $profile.equalsIgnoreCase( "sandbox" ) )
-      <style type="text/css">body{background-image: url('$relativePath/images/profiles/${profile}.png');}</style>
+      <style type="text/css">body{background-image: url('$relativePath/images/profiles/${profile.toLowerCase()}.svg');}</style>
 #**##end
 #end
 ##
